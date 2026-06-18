@@ -1,0 +1,32 @@
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>ФИО</th>
+      <th>Рейтинг</th>
+      <th>Задач</th>
+      <th>Завершено</th>
+      <th>В работе</th>
+      <th>% завершения</th>
+      <th>Ср. прогресс</th>
+      <th>Задачи</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (row of rows; track row.rank) {
+      <tr>
+        <td [class]="rankClass(row.rank)">{{ row.rank }}</td>
+        <td>{{ row.name }}</td>
+        <td><strong>{{ row.score }}</strong></td>
+        <td>{{ row.total }}</td>
+        <td>{{ row.completed }}</td>
+        <td>{{ row.in_progress }}</td>
+        <td>{{ row.completion_rate }}%</td>
+        <td>{{ row.avg_progress }}%</td>
+        <td>
+          <app-task-count-link [taskIds]="row.task_ids" />
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

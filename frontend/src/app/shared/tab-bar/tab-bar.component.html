@@ -1,0 +1,14 @@
+<div class="debt-tabs-wrap">
+  <div class="debt-tabs">
+    @for (tab of tabs; track tab.id) {
+      <button
+        type="button"
+        class="debt-tab"
+        [class.active]="tab.id === activeTab"
+        (click)="selectTab(tab.id)"
+      >
+        {{ tab.label }}
+      </button>
+    }
+  </div>
+</div>

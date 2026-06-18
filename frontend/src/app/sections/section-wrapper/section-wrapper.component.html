@@ -1,0 +1,21 @@
+<section class="section active">
+  <div class="section-top">
+    <div class="section-top-main">
+      <div class="section-title-row">
+        <h2>{{ title }}</h2>
+        @if (helpSectionId) {
+          <button
+            type="button"
+            class="section-help-btn"
+            title="Методика формирования"
+            aria-label="Методика формирования"
+            (click)="openHelp()"
+          >?</button>
+        }
+      </div>
+      <p class="desc">{{ desc }}</p>
+    </div>
+    <ng-content select="[sectionActions]" />
+  </div>
+  <ng-content />
+</section>

@@ -1,0 +1,30 @@
+<app-section-wrapper [title]="title" [desc]="desc" helpSectionId="violations">
+  <div sectionActions class="section-actions">
+    <button type="button" class="print-btn" [disabled]="!canExport()" (click)="exportHtml()">Экспорт HTML</button>
+  </div>
+
+  @if (violations(); as data) {
+    <p class="desc">{{ filterDesc() }}</p>
+    <p class="desc">
+      Правило: без родительской задачи допустимы только типы {{ allowedTypesText() }}. Нарушений в выборке:
+      <strong>{{ data.total }}</strong>.
+    </p>
+    @if (data.total) {
+      <h4 class="subtitle">По типам</h4>
+      <app-simple-count-table [rows]="data.by_type" nameCol="Тип" />
+      <h4 class="subtitle">По проектам</h4>
+      <app-simple-count-table [rows]="data.by_project" nameCol="Проект" />
+      <p class="desc">
+        <app-task-count-link
+          [taskIds]="data.task_ids"
+          label="Показать все"
+          modalTitle="Нарушение иерархии: нет родителя"
+        />
+      </p>
+    } @else {
+      <p class="desc" style="color: var(--muted)">Нарушений не найдено.</p>
+    }
+  } @else {
+    <p style="color: var(--muted)">Данные о нарушениях не загружены.</p>
+  }
+</app-section-wrapper>

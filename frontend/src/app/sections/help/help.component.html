@@ -1,0 +1,42 @@
+<app-section-wrapper title="Справка" [desc]="desc()">
+
+  <div class="help-intro">
+
+    Справка описывает методику формирования каждого раздела отчёта. В любом разделе нажмите
+
+    <span class="section-help-btn section-help-btn--inline">?</span> рядом с заголовком, чтобы открыть ту же
+
+    методику в модальном окне. Ссылка «перейти к разделу» открывает соответствующую вкладку. Данные берутся из
+
+    выгрузки: <strong>{{ meta()?.source }}</strong>, сформировано:
+
+    <strong>{{ meta()?.generated_at }}</strong>.
+
+  </div>
+
+
+
+  @for (section of helpSections(); track section.section_id) {
+
+    <article class="help-card" [id]="'help-' + section.section_id">
+
+      <h3>
+
+        {{ section.title }}
+
+        @if (showLink(section.section_id)) {
+
+          <a [routerLink]="['/', section.section_id]">перейти к разделу →</a>
+
+        }
+
+      </h3>
+
+      <app-help-content [steps]="section.steps" />
+
+    </article>
+
+  }
+
+</app-section-wrapper>
+

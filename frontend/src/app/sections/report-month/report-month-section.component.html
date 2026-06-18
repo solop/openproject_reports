@@ -1,0 +1,60 @@
+<app-section-wrapper [title]="title" [desc]="desc" helpSectionId="report-month">
+
+  <div sectionActions class="section-actions">
+
+    <button type="button" class="print-btn" [disabled]="!canExport()" (click)="exportHtml()">Экспорт HTML</button>
+
+    <button type="button" class="print-btn" (click)="print()">Печать / PDF</button>
+
+  </div>
+
+
+
+  <p class="filter-exempt">
+
+    Фильтр периода в шапке не применяется — учитываются все {{ totalTasksAll() }} задач выгрузки.
+
+  </p>
+
+
+
+  <div class="debt-tabs-wrap manager-tabs-wrap">
+
+    <app-tab-bar [tabs]="tabs" [activeTab]="activeTab()" (tabChange)="onTabChange($event)" />
+
+    <div class="debt-tab-panels">
+
+      @for (tab of tabs; track tab.id) {
+
+        <div class="debt-tab-panel" [class.active]="activeTab() === tab.id">
+
+          @if (reportForTab(tab.id); as report) {
+
+            <app-manager-report-body
+
+              [report]="report"
+
+              [showMetricCards]="tab.id === 'current'"
+
+              [showMetricDelta]="tab.id === 'current'"
+
+              periodScope="month"
+
+            />
+
+          } @else {
+
+            <p style="color: var(--muted)">Данные отчёта не загружены.</p>
+
+          }
+
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+
+</app-section-wrapper>
+

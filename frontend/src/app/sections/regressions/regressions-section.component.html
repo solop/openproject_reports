@@ -1,0 +1,62 @@
+<app-section-wrapper [title]="title" [desc]="desc()" [helpSectionId]="helpSectionId">
+  <div sectionActions class="section-actions">
+    <button type="button" class="print-btn" [disabled]="!canExport()" (click)="exportHtml()">Экспорт HTML</button>
+  </div>
+
+  @if (report(); as data) {
+
+    <p class="desc">
+
+      Правило регрессии: <strong>{{ data.rule }}</strong>.
+
+      Учитывается дата перехода статуса в периоде фильтра.
+
+    </p>
+
+    <p class="desc">
+
+      Событий регрессии: <strong>{{ data.total }}</strong>,
+
+      уникальных задач: <strong>{{ data.task_ids.length }}</strong>.
+
+    </p>
+
+    @if (data.total) {
+
+      <h4 class="subtitle">По {{ executorCol }}</h4>
+
+      <app-simple-count-table [rows]="data.by_executor" [nameCol]="executorCol" />
+
+      <h4 class="subtitle">По проектам</h4>
+
+      <app-simple-count-table [rows]="data.by_project" nameCol="Проект" />
+
+      <p class="desc">
+
+        <app-task-count-link
+
+          [taskIds]="data.task_ids"
+
+          label="Показать все задачи"
+
+          [modalTitle]="title"
+
+        />
+
+      </p>
+
+    } @else {
+
+      <p class="desc" style="color: var(--muted)">Регрессий за выбранный период не найдено.</p>
+
+    }
+
+  } @else {
+
+    <p style="color: var(--muted)">Данные о регрессиях не загружены.</p>
+
+  }
+
+</app-section-wrapper>
+
+

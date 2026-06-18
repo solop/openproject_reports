@@ -1,0 +1,1585 @@
+{
+  "version": 1,
+  "updated_at": "2026-06-15",
+  "description": "Справочник проектных команд (6 команд)",
+  "teams": [
+    {
+      "id": "team-1",
+      "name": "Проектная команда 1",
+      "team_lead": {
+        "full_name": "Роман Игоревич Андреев",
+        "openproject_login": ""
+      },
+      "projects": [
+        {
+          "id": 54,
+          "name": "ДИСКОР НП",
+          "active": true
+        }
+      ],
+      "developers": [
+        {
+          "full_name": "Петр Петрович Паули",
+          "active": true
+        },
+        {
+          "full_name": "Дмитрий Владимирович  Ильин",
+          "active": true
+        },
+        {
+          "full_name": "Егор Вячеславович Назарьев",
+          "active": true
+        },
+        {
+          "full_name": "Андрей Викторович Кучко",
+          "active": true
+        },
+        {
+          "full_name": "Алла Юрьевна Пыжова",
+          "active": true
+        },
+        {
+          "full_name": "Александр Андреевич Антоненко",
+          "active": true
+        },
+        {
+          "full_name": "Богдан Андреевич Щеглов",
+          "active": true
+        },
+        {
+          "full_name": "Наталья Николаевна Немерова",
+          "active": true
+        },
+        {
+          "full_name": "Надежда Витальевна Колганова",
+          "active": true
+        },
+        {
+          "full_name": "Николай Валерьевич Жихарь",
+          "active": true
+        },
+        {
+          "full_name": "Вадим Анатольевич Шведов",
+          "active": true
+        }
+      ],
+      "technologists": [
+        {
+          "full_name": "Виктория Олеговна Мирошник",
+          "active": true
+        },
+        {
+          "full_name": "Анастасия Сергеевна Спирина",
+          "active": true
+        },
+        {
+          "full_name": "Екатерина Вячеславовна Игнатенко",
+          "active": true
+        },
+        {
+          "full_name": "Наталья Викторовна Щербакова",
+          "active": true
+        },
+        {
+          "full_name": "Ольга Сергеевна Клингер",
+          "active": true
+        },
+        {
+          "full_name": "Наталья Владимировна Козлецова",
+          "active": true
+        },
+        {
+          "full_name": "Александр Владимирович Харитонов",
+          "active": true
+        }
+      ],
+      "testers": [],
+      "assignments": [
+        {
+          "project_id": 54,
+          "role": "developers",
+          "person_name": "Петр Петрович Паули",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 54,
+          "role": "developers",
+          "person_name": "Дмитрий Владимирович  Ильин",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "involved",
+          "active": true
+        },
+        {
+          "project_id": 54,
+          "role": "developers",
+          "person_name": "Егор Вячеславович Назарьев",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 54,
+          "role": "developers",
+          "person_name": "Андрей Викторович Кучко",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 54,
+          "role": "developers",
+          "person_name": "Алла Юрьевна Пыжова",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 54,
+          "role": "developers",
+          "person_name": "Александр Андреевич Антоненко",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 54,
+          "role": "developers",
+          "person_name": "Богдан Андреевич Щеглов",
+          "func_roles": [
+            "dag"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 54,
+          "role": "developers",
+          "person_name": "Наталья Николаевна Немерова",
+          "func_roles": [
+            "mappings"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 54,
+          "role": "developers",
+          "person_name": "Надежда Витальевна Колганова",
+          "func_roles": [
+            "mappings"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 54,
+          "role": "developers",
+          "person_name": "Николай Валерьевич Жихарь",
+          "func_roles": [
+            "mappings"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 54,
+          "role": "developers",
+          "person_name": "Вадим Анатольевич Шведов",
+          "func_roles": [
+            "mappings"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 54,
+          "role": "technologists",
+          "person_name": "Виктория Олеговна Мирошник",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 54,
+          "role": "technologists",
+          "person_name": "Анастасия Сергеевна Спирина",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 54,
+          "role": "technologists",
+          "person_name": "Екатерина Вячеславовна Игнатенко",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 54,
+          "role": "technologists",
+          "person_name": "Наталья Викторовна Щербакова",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 54,
+          "role": "technologists",
+          "person_name": "Ольга Сергеевна Клингер",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 54,
+          "role": "technologists",
+          "person_name": "Наталья Владимировна Козлецова",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": "team-2",
+      "name": "Проектная команда 2",
+      "team_lead": {
+        "full_name": "Даниил Дмитриевич Кошель",
+        "openproject_login": ""
+      },
+      "projects": [
+        {
+          "id": 55,
+          "name": "АБД ПВ НП",
+          "active": true
+        },
+        {
+          "id": 68,
+          "name": "АБД ВПП НП",
+          "active": true
+        },
+        {
+          "id": 72,
+          "name": "АС УКВ НП",
+          "active": true
+        },
+        {
+          "id": 57,
+          "name": "ЦБДППР",
+          "active": true
+        },
+        {
+          "id": 56,
+          "name": "АС ЦБДГР НП",
+          "active": true
+        },
+        {
+          "id": 69,
+          "name": "АС РПВМС НП",
+          "active": true
+        },
+        {
+          "id": 58,
+          "name": "Платформа",
+          "active": true
+        }
+      ],
+      "developers": [
+        {
+          "full_name": "Дмитрий Петрович Никотин",
+          "active": true
+        },
+        {
+          "full_name": "Александр Сергеевич Орешкин",
+          "active": true
+        },
+        {
+          "full_name": "Денис Дмитриевич Свинцов",
+          "active": true
+        },
+        {
+          "full_name": "Артем Иванович Шестаков",
+          "active": true
+        },
+        {
+          "full_name": "Илья Станиславович Алферов",
+          "active": true
+        },
+        {
+          "full_name": "Вероника Михайловна Захарова",
+          "active": true
+        }
+      ],
+      "technologists": [
+        {
+          "full_name": "Ольга Сергеевна Алешкина",
+          "active": true
+        },
+        {
+          "full_name": "Александр Владимирович Харитонов",
+          "active": true
+        },
+        {
+          "full_name": "Наталья Владимировна Харламова",
+          "active": true
+        },
+        {
+          "full_name": "Лилия Наилевна Муртазина",
+          "active": true
+        },
+        {
+          "full_name": "Елена Вячеславовна Лазарева",
+          "active": true
+        },
+        {
+          "full_name": "Елизавета Владимировна Березина",
+          "active": true
+        },
+        {
+          "full_name": "Ирина Геннадьевна Круглова",
+          "active": true
+        },
+        {
+          "full_name": "Наталия Александровна Гресева",
+          "active": true
+        },
+        {
+          "full_name": "Кирилл Евгеньевич Ежов",
+          "active": true
+        },
+        {
+          "full_name": "Александр Викторович Иванов",
+          "active": true
+        },
+        {
+          "full_name": "Антон Вячеславович Чистяков",
+          "active": true
+        },
+        {
+          "full_name": "Наталья Ивановна Смирнова",
+          "active": true
+        }
+      ],
+      "testers": [
+        {
+          "full_name": "Алина Александровна Антоневич",
+          "active": true
+        }
+      ],
+      "assignments": [
+        {
+          "project_id": 55,
+          "role": "developers",
+          "person_name": "Дмитрий Петрович Никотин",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 55,
+          "role": "developers",
+          "person_name": "Александр Сергеевич Орешкин",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "involved",
+          "active": true
+        },
+        {
+          "project_id": 55,
+          "role": "developers",
+          "person_name": "Денис Дмитриевич Свинцов",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 55,
+          "role": "developers",
+          "person_name": "Артем Иванович Шестаков",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 55,
+          "role": "developers",
+          "person_name": "Илья Станиславович Алферов",
+          "func_roles": [
+            "back",
+            "dag"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 55,
+          "role": "developers",
+          "person_name": "Вероника Михайловна Захарова",
+          "func_roles": [
+            "dag"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 55,
+          "role": "testers",
+          "person_name": "Алина Александровна Антоневич",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 68,
+          "role": "developers",
+          "person_name": "Дмитрий Петрович Никотин",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 68,
+          "role": "developers",
+          "person_name": "Александр Сергеевич Орешкин",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "involved",
+          "active": true
+        },
+        {
+          "project_id": 68,
+          "role": "developers",
+          "person_name": "Денис Дмитриевич Свинцов",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 68,
+          "role": "developers",
+          "person_name": "Артем Иванович Шестаков",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 68,
+          "role": "developers",
+          "person_name": "Илья Станиславович Алферов",
+          "func_roles": [
+            "back",
+            "dag"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 68,
+          "role": "developers",
+          "person_name": "Вероника Михайловна Захарова",
+          "func_roles": [
+            "dag"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 68,
+          "role": "testers",
+          "person_name": "Алина Александровна Антоневич",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 72,
+          "role": "developers",
+          "person_name": "Дмитрий Петрович Никотин",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 72,
+          "role": "developers",
+          "person_name": "Александр Сергеевич Орешкин",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "involved",
+          "active": true
+        },
+        {
+          "project_id": 72,
+          "role": "developers",
+          "person_name": "Денис Дмитриевич Свинцов",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 72,
+          "role": "developers",
+          "person_name": "Артем Иванович Шестаков",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 72,
+          "role": "developers",
+          "person_name": "Илья Станиславович Алферов",
+          "func_roles": [
+            "back",
+            "dag"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 72,
+          "role": "developers",
+          "person_name": "Вероника Михайловна Захарова",
+          "func_roles": [
+            "dag"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 72,
+          "role": "testers",
+          "person_name": "Алина Александровна Антоневич",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 57,
+          "role": "developers",
+          "person_name": "Дмитрий Петрович Никотин",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 57,
+          "role": "developers",
+          "person_name": "Александр Сергеевич Орешкин",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "involved",
+          "active": true
+        },
+        {
+          "project_id": 57,
+          "role": "developers",
+          "person_name": "Денис Дмитриевич Свинцов",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 57,
+          "role": "developers",
+          "person_name": "Артем Иванович Шестаков",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 57,
+          "role": "developers",
+          "person_name": "Илья Станиславович Алферов",
+          "func_roles": [
+            "back",
+            "dag"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 57,
+          "role": "developers",
+          "person_name": "Вероника Михайловна Захарова",
+          "func_roles": [
+            "dag"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 57,
+          "role": "testers",
+          "person_name": "Алина Александровна Антоневич",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 56,
+          "role": "developers",
+          "person_name": "Дмитрий Петрович Никотин",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 56,
+          "role": "developers",
+          "person_name": "Александр Сергеевич Орешкин",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "involved",
+          "active": true
+        },
+        {
+          "project_id": 56,
+          "role": "developers",
+          "person_name": "Денис Дмитриевич Свинцов",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 56,
+          "role": "developers",
+          "person_name": "Артем Иванович Шестаков",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 56,
+          "role": "developers",
+          "person_name": "Илья Станиславович Алферов",
+          "func_roles": [
+            "back",
+            "dag"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 56,
+          "role": "developers",
+          "person_name": "Вероника Михайловна Захарова",
+          "func_roles": [
+            "dag"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 56,
+          "role": "testers",
+          "person_name": "Алина Александровна Антоневич",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 69,
+          "role": "developers",
+          "person_name": "Дмитрий Петрович Никотин",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 69,
+          "role": "developers",
+          "person_name": "Александр Сергеевич Орешкин",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "involved",
+          "active": true
+        },
+        {
+          "project_id": 69,
+          "role": "developers",
+          "person_name": "Денис Дмитриевич Свинцов",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 69,
+          "role": "developers",
+          "person_name": "Артем Иванович Шестаков",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 69,
+          "role": "developers",
+          "person_name": "Илья Станиславович Алферов",
+          "func_roles": [
+            "back",
+            "dag"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 69,
+          "role": "developers",
+          "person_name": "Вероника Михайловна Захарова",
+          "func_roles": [
+            "dag"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 69,
+          "role": "testers",
+          "person_name": "Алина Александровна Антоневич",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 58,
+          "role": "developers",
+          "person_name": "Дмитрий Петрович Никотин",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 58,
+          "role": "developers",
+          "person_name": "Александр Сергеевич Орешкин",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "involved",
+          "active": true
+        },
+        {
+          "project_id": 58,
+          "role": "developers",
+          "person_name": "Денис Дмитриевич Свинцов",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 58,
+          "role": "developers",
+          "person_name": "Артем Иванович Шестаков",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 58,
+          "role": "developers",
+          "person_name": "Илья Станиславович Алферов",
+          "func_roles": [
+            "back",
+            "dag"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 58,
+          "role": "developers",
+          "person_name": "Вероника Михайловна Захарова",
+          "func_roles": [
+            "dag"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 58,
+          "role": "testers",
+          "person_name": "Алина Александровна Антоневич",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 55,
+          "role": "technologists",
+          "person_name": "Ольга Сергеевна Алешкина",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 55,
+          "role": "technologists",
+          "person_name": "Александр Владимирович Харитонов",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 68,
+          "role": "technologists",
+          "person_name": "Наталья Владимировна Харламова",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 68,
+          "role": "technologists",
+          "person_name": "Лилия Наилевна Муртазина",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 72,
+          "role": "technologists",
+          "person_name": "Елена Вячеславовна Лазарева",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 72,
+          "role": "technologists",
+          "person_name": "Елизавета Владимировна Березина",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 72,
+          "role": "technologists",
+          "person_name": "Ирина Геннадьевна Круглова",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 57,
+          "role": "technologists",
+          "person_name": "Наталия Александровна Гресева",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 57,
+          "role": "technologists",
+          "person_name": "Кирилл Евгеньевич Ежов",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 57,
+          "role": "technologists",
+          "person_name": "Александр Викторович Иванов",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 57,
+          "role": "technologists",
+          "person_name": "Антон Вячеславович Чистяков",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 56,
+          "role": "technologists",
+          "person_name": "Наталия Александровна Гресева",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 56,
+          "role": "technologists",
+          "person_name": "Кирилл Евгеньевич Ежов",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 56,
+          "role": "technologists",
+          "person_name": "Александр Викторович Иванов",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 56,
+          "role": "technologists",
+          "person_name": "Антон Вячеславович Чистяков",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 69,
+          "role": "technologists",
+          "person_name": "Наталья Ивановна Смирнова",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 69,
+          "role": "technologists",
+          "person_name": "Наталья Владимировна Харламова",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 69,
+          "role": "technologists",
+          "person_name": "Лилия Наилевна Муртазина",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 58,
+          "role": "technologists",
+          "person_name": "Александр Владимирович Харитонов",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": "team-3",
+      "name": "Проектная команда 3",
+      "team_lead": {
+        "full_name": "Илья Игоревич Бусоргин",
+        "openproject_login": ""
+      },
+      "projects": [
+        {
+          "id": 51,
+          "name": "АИСЭВ НП",
+          "active": true
+        },
+        {
+          "id": 52,
+          "name": "EDI НП",
+          "active": true
+        }
+      ],
+      "developers": [
+        {
+          "full_name": "Александр Сергеевич Орешкин",
+          "active": true
+        },
+        {
+          "full_name": "Петр Петрович Паули",
+          "active": true
+        },
+        {
+          "full_name": "Олег Вячеславович Михайлов",
+          "active": true
+        },
+        {
+          "full_name": "Татьяна Борисовна Лепилина",
+          "active": true
+        }
+      ],
+      "technologists": [
+        {
+          "full_name": "Виктория Андреевна Горюнова",
+          "active": true
+        },
+        {
+          "full_name": "Мария Алексеевна Шапошникова",
+          "active": true
+        },
+        {
+          "full_name": "Алина Александровна Антоневич",
+          "active": true
+        },
+        {
+          "full_name": "Екатерина Фёдоровна Титова",
+          "active": true
+        },
+        {
+          "full_name": "Екатерина Михайловна Кирова",
+          "active": true
+        },
+        {
+          "full_name": "Елена Александровна Слащёва",
+          "active": true
+        }
+      ],
+      "testers": [],
+      "assignments": [
+        {
+          "project_id": 51,
+          "role": "developers",
+          "person_name": "Александр Сергеевич Орешкин",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 51,
+          "role": "developers",
+          "person_name": "Петр Петрович Паули",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "involved",
+          "active": true
+        },
+        {
+          "project_id": 51,
+          "role": "developers",
+          "person_name": "Олег Вячеславович Михайлов",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 51,
+          "role": "developers",
+          "person_name": "Татьяна Борисовна Лепилина",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 52,
+          "role": "developers",
+          "person_name": "Александр Сергеевич Орешкин",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 52,
+          "role": "developers",
+          "person_name": "Петр Петрович Паули",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "involved",
+          "active": true
+        },
+        {
+          "project_id": 52,
+          "role": "developers",
+          "person_name": "Олег Вячеславович Михайлов",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 52,
+          "role": "developers",
+          "person_name": "Татьяна Борисовна Лепилина",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 51,
+          "role": "technologists",
+          "person_name": "Виктория Андреевна Горюнова",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 51,
+          "role": "technologists",
+          "person_name": "Мария Алексеевна Шапошникова",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 51,
+          "role": "technologists",
+          "person_name": "Алина Александровна Антоневич",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 52,
+          "role": "technologists",
+          "person_name": "Екатерина Фёдоровна Титова",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 52,
+          "role": "technologists",
+          "person_name": "Екатерина Михайловна Кирова",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 52,
+          "role": "technologists",
+          "person_name": "Елена Александровна Слащёва",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": "team-4",
+      "name": "Проектная команда 4",
+      "team_lead": {
+        "full_name": "Никита Романович Донец",
+        "openproject_login": ""
+      },
+      "projects": [
+        {
+          "id": 66,
+          "name": "АС ПКП НП",
+          "active": true
+        },
+        {
+          "id": 67,
+          "name": "АС ПГВ НП",
+          "active": true
+        }
+      ],
+      "developers": [
+        {
+          "full_name": "Земфира Андреевна Смагина",
+          "active": true
+        },
+        {
+          "full_name": "Дмитрий Владимирович  Ильин",
+          "active": true
+        }
+      ],
+      "technologists": [
+        {
+          "full_name": "Наталья Ивановна Воронина",
+          "active": true
+        }
+      ],
+      "testers": [],
+      "assignments": [
+        {
+          "project_id": 66,
+          "role": "developers",
+          "person_name": "Земфира Андреевна Смагина",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 66,
+          "role": "developers",
+          "person_name": "Дмитрий Владимирович  Ильин",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "involved",
+          "active": true
+        },
+        {
+          "project_id": 67,
+          "role": "developers",
+          "person_name": "Земфира Андреевна Смагина",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 67,
+          "role": "developers",
+          "person_name": "Дмитрий Владимирович  Ильин",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "involved",
+          "active": true
+        },
+        {
+          "project_id": 66,
+          "role": "technologists",
+          "person_name": "Наталья Ивановна Воронина",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 67,
+          "role": "technologists",
+          "person_name": "Наталья Ивановна Воронина",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": "team-5",
+      "name": "Проектная команда 5",
+      "team_lead": {
+        "full_name": "Дмитрий Сергеевич Большаков",
+        "openproject_login": ""
+      },
+      "projects": [
+        {
+          "id": 73,
+          "name": "СИС ЭФФЕКТ НП",
+          "active": true
+        }
+      ],
+      "developers": [
+        {
+          "full_name": "Дмитрий Владимирович  Ильин",
+          "active": true
+        },
+        {
+          "full_name": "Земфира Андреевна Смагина",
+          "active": true
+        },
+        {
+          "full_name": "Дмитрий Сергеевич Большаков",
+          "active": true
+        },
+        {
+          "full_name": "Ольга Сергеевна Филина",
+          "active": true
+        },
+        {
+          "full_name": "Светлана Андреевна Парамонова",
+          "active": true
+        },
+        {
+          "full_name": "Александр Борисович Батюкин",
+          "active": true
+        },
+        {
+          "full_name": "Илья Игоревич Бусоргин",
+          "active": true
+        }
+      ],
+      "technologists": [
+        {
+          "full_name": "Елена Владимировна Томилова",
+          "active": true
+        },
+        {
+          "full_name": "Екатерина Леонидовна Харитонова",
+          "active": true
+        },
+        {
+          "full_name": "Юлия Евгеньевна Пахомчик",
+          "active": true
+        },
+        {
+          "full_name": "Дмитрий Денисович Терентьев",
+          "active": true
+        }
+      ],
+      "testers": [],
+      "assignments": [
+        {
+          "project_id": 73,
+          "role": "developers",
+          "person_name": "Дмитрий Владимирович  Ильин",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 73,
+          "role": "developers",
+          "person_name": "Земфира Андреевна Смагина",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "involved",
+          "active": true
+        },
+        {
+          "project_id": 73,
+          "role": "developers",
+          "person_name": "Дмитрий Сергеевич Большаков",
+          "func_roles": [
+            "front"
+          ],
+          "participation_type": "involved",
+          "active": true
+        },
+        {
+          "project_id": 73,
+          "role": "developers",
+          "person_name": "Ольга Сергеевна Филина",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 73,
+          "role": "developers",
+          "person_name": "Светлана Андреевна Парамонова",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 73,
+          "role": "developers",
+          "person_name": "Александр Борисович Батюкин",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 73,
+          "role": "developers",
+          "person_name": "Илья Игоревич Бусоргин",
+          "func_roles": [
+            "back"
+          ],
+          "participation_type": "primary",
+          "active": true
+        },
+        {
+          "project_id": 73,
+          "role": "technologists",
+          "person_name": "Елена Владимировна Томилова",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 73,
+          "role": "technologists",
+          "person_name": "Екатерина Леонидовна Харитонова",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 73,
+          "role": "technologists",
+          "person_name": "Юлия Евгеньевна Пахомчик",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 73,
+          "role": "technologists",
+          "person_name": "Дмитрий Денисович Терентьев",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": "team-6",
+      "name": "Проектная команда 6",
+      "team_lead": {
+        "full_name": "Сергей Викторович Рыбаков",
+        "openproject_login": ""
+      },
+      "projects": [
+        {
+          "id": 49,
+          "name": "Архитектура, DevOps",
+          "active": true
+        }
+      ],
+      "developers": [
+        {
+          "full_name": "Степан Андреевич Нырков",
+          "active": true
+        },
+        {
+          "full_name": "Максим Дмитриевич Шеламов",
+          "active": true
+        },
+        {
+          "full_name": "Владислав Сергеевич Пелипец",
+          "active": true
+        },
+        {
+          "full_name": "Михаил Сергеевич Мантулин",
+          "active": true
+        },
+        {
+          "full_name": "Евгений Сергеевич Табунщик",
+          "active": true
+        }
+      ],
+      "technologists": [
+        {
+          "full_name": "Александр Владимирович Харитонов",
+          "active": true
+        }
+      ],
+      "testers": [],
+      "assignments": [
+        {
+          "project_id": 49,
+          "role": "developers",
+          "person_name": "Степан Андреевич Нырков",
+          "func_roles": [
+            "devops"
+          ],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 49,
+          "role": "developers",
+          "person_name": "Максим Дмитриевич Шеламов",
+          "func_roles": [
+            "devops"
+          ],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 49,
+          "role": "developers",
+          "person_name": "Владислав Сергеевич Пелипец",
+          "func_roles": [
+            "devops"
+          ],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 49,
+          "role": "developers",
+          "person_name": "Михаил Сергеевич Мантулин",
+          "func_roles": [
+            "devops"
+          ],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 49,
+          "role": "developers",
+          "person_name": "Евгений Сергеевич Табунщик",
+          "func_roles": [
+            "devops"
+          ],
+          "participation_type": null,
+          "active": true
+        },
+        {
+          "project_id": 49,
+          "role": "technologists",
+          "person_name": "Александр Владимирович Харитонов",
+          "func_roles": [],
+          "participation_type": null,
+          "active": true
+        }
+      ]
+    }
+  ]
+}

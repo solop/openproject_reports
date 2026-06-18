@@ -1,0 +1,13 @@
+.git
+.idea
+.venv
+__pycache__
+*.py[cod]
+*.log
+.env
+gvc_pgdata/
+report_data/
+frontend/node_modules/
+frontend/.angular/
+frontend/dist/
+web/

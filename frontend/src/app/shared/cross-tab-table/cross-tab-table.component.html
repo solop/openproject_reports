@@ -1,0 +1,33 @@
+<table>
+  <thead>
+    <tr>
+      <th>{{ keyField }}</th>
+      <th>Всего</th>
+      <th>Детализация</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (row of rows; track $index; let idx = $index) {
+      @let sid = subId(idx);
+      <tr>
+        <td>
+          <button class="expand-btn" (click)="toggle(sid)">{{ expandLabel(sid) }}</button
+          >{{ rowKey(row) }}
+        </td>
+        <td>{{ row.total }}</td>
+        <td>
+          <app-task-count-link [taskIds]="allTaskIds(row)" />
+        </td>
+      </tr>
+      @for (project of row.projects; track project.project) {
+        <tr class="nested" [class]="'sub-' + sid" [hidden]="!isExpanded(sid)">
+          <td>{{ project.project }}</td>
+          <td>{{ project.count }}</td>
+          <td>
+            <app-task-count-link [taskIds]="project.task_ids" />
+          </td>
+        </tr>
+      }
+    }
+  </tbody>
+</table>

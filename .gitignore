@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+frontend/dist/
+frontend/.angular/
+frontend/node_modules/
+*.log
+.DS_Store
+Thumbs.db
+.env
+!.env.example
+gvc_pgdata/
+report_data/

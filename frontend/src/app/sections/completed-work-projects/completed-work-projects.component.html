@@ -1,0 +1,88 @@
+<app-section-wrapper [title]="title" [desc]="desc" helpSectionId="completed-work-projects">
+  <div sectionActions class="section-actions">
+    <button type="button" class="print-btn" [disabled]="!canExport()" (click)="exportHtml()">Экспорт HTML</button>
+  </div>
+
+  <p class="desc">
+    Фильтр периода в шапке не применяется. Показаны невыполненные основания, этапы, направления и функц. задачи;
+    выполненные дочерние узлы у невыполненного родителя тоже отображаются.
+  </p>
+
+  <p class="desc">
+    Элементов структуры в отчёте: <strong>{{ totalNodes() }}</strong>.
+  </p>
+
+  @if (rows().length) {
+    <div class="mgmt-stats-wrap">
+      <table class="mgmt-stats-table completed-work-table completed-work-projects-table">
+        <thead>
+          <tr>
+            <th>Проект</th>
+            <th>Структура</th>
+            <th>Прогресс</th>
+            <th>Дата начала</th>
+            <th>Дата окончания</th>
+            <th>Количество</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track row.project) {
+            @if (row.hierarchy.length) {
+              @for (line of row.hierarchy; track line.id; let i = $index) {
+                <tr>
+                  @if (i === 0) {
+                    <td class="completed-work-project-cell" [attr.rowspan]="row.hierarchy.length">
+                      {{ row.project }}
+                    </td>
+                  }
+                  <td class="completed-work-hierarchy-cell">
+                    <span
+                      class="completed-work-structure-line"
+                      [style.padding-left.ch]="line.depth * 3"
+                    >
+                      <span class="completed-work-structure-text">
+                        {{ line.number }}.{{ line.subject }} (
+                      </span>
+                      <span class="task-detail-link" (click)="openTaskDetail(line.id)">#{{ line.id }}</span>
+                      <span class="completed-work-structure-text">)</span>
+                    </span>
+                  </td>
+                  <td class="completed-work-metric-cell completed-work-progress-cell">
+                    <app-progress-bar [value]="line.progress" [inline]="true" />
+                  </td>
+                  <td class="completed-work-metric-cell">{{ line.start_date }}</td>
+                  <td class="completed-work-metric-cell">{{ line.due_date }}</td>
+                  <td class="completed-work-counts-cell">
+                    @if (line.task_count) {
+                      <app-task-count-link
+                        [taskIds]="line.task_ids"
+                        [label]="line.task_count"
+                        [modalTitle]="countModalTitle(row.project, line)"
+                      />
+                    } @else {
+                      <span>0</span>
+                    }
+                  </td>
+                </tr>
+              }
+            } @else {
+              <tr>
+                <td class="completed-work-project-cell">{{ row.project }}</td>
+                <td class="completed-work-hierarchy-cell">
+                  <span style="color: var(--muted)">—</span>
+                </td>
+                <td class="completed-work-metric-cell">—</td>
+                <td class="completed-work-metric-cell">—</td>
+                <td class="completed-work-metric-cell">—</td>
+                <td class="completed-work-counts-cell">—</td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p style="color: var(--muted)">Нет невыполненных элементов структуры для отображения.</p>
+  }
+
+</app-section-wrapper>

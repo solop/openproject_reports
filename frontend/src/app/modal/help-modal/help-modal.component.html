@@ -1,0 +1,18 @@
+@if (help.open()) {
+  <div
+    class="modal-overlay open"
+    id="help-modal-overlay"
+    (click)="onOverlayClick($event)"
+  >
+    <div class="modal help-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ help.title() }}</h3>
+        <button type="button" class="modal-close" (click)="close()">&times;</button>
+      </div>
+      <div class="modal-body help-modal-body">
+        <p class="help-modal-lead">Методика формирования раздела:</p>
+        <app-help-content [steps]="help.steps()" />
+      </div>
+    </div>
+  </div>
+}

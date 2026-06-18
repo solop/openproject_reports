@@ -1,0 +1,64 @@
+@if (deltaHint(); as hint) {
+  <p class="mgmt-metrics-delta-hint">{{ hint }}</p>
+}
+
+<div class="mgmt-metrics">
+  @for (item of items; track item.label) {
+    <div class="mgmt-metric">
+      <div class="mgmt-metric-label">{{ item.label }}</div>
+
+      @if (item.periodCount !== null) {
+        <div class="mgmt-metric-scope">(все/{{ periodScopeSuffix }})</div>
+      }
+
+      <div class="mgmt-metric-main">
+        <div class="mgmt-metric-value">
+          @if (item.count) {
+            <app-task-count-link
+              [taskIds]="item.taskIds"
+              [label]="item.count"
+              [modalTitle]="item.modalTitle"
+            />
+          } @else {
+            0
+          }
+        </div>
+
+        @if (showDelta && item.delta !== null) {
+          @if (item.delta === 0) {
+            <span [class]="deltaClass(item.delta)" [title]="deltaHint() ?? ''">{{ deltaText(item.delta) }}</span>
+          } @else if (item.netClickable) {
+            <app-task-count-link
+              [label]="deltaText(item.delta)"
+              [metricDelta]="{
+                addedIds: item.addedIds,
+                removedIds: item.removedIds,
+                delta: item.delta!,
+                title: item.deltaModalTitle
+              }"
+              [title]="item.deltaModalTitle"
+              [linkClass]="deltaLinkClass(item.delta)"
+            />
+          } @else {
+            <span [class]="deltaClass(item.delta)" [title]="deltaHint() ?? ''">{{ deltaText(item.delta) }}</span>
+          }
+        }
+
+        @if (item.periodCount !== null) {
+          <span class="mgmt-metric-sep">/</span>
+          <div class="mgmt-metric-period-value">
+            @if (item.periodCount) {
+              <app-task-count-link
+                [taskIds]="item.periodTaskIds"
+                [label]="item.periodCount"
+                [modalTitle]="item.periodModalTitle ?? item.label"
+              />
+            } @else {
+              0
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

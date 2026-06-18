@@ -1,0 +1,18 @@
+<app-section-wrapper [title]="title" [desc]="desc" [helpSectionId]="helpSectionId">
+  <div sectionActions class="section-actions">
+    <button type="button" class="print-btn" (click)="exportHtml()">Экспорт HTML</button>
+  </div>
+
+  <p class="filter-exempt">
+    Фильтр периода в шапке не применяется. Учитываются только задачи, созданные с {{ metricsMinCreated }} (как в
+    карточках отчёта за неделю/месяц).
+  </p>
+
+  <p class="desc">Всего задач без назначения: <strong>{{ report().total }}</strong></p>
+
+  <app-simple-count-table [rows]="report().rows" nameCol="Проект" />
+
+  <p class="desc">
+    <app-task-count-link [taskIds]="allTaskIds()" label="Показать все" />
+  </p>
+</app-section-wrapper>

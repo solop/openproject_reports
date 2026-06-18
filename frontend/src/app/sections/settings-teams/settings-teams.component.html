@@ -1,0 +1,796 @@
+<app-section-wrapper [title]="title" [desc]="desc" helpSectionId="settings-teams">
+
+  @if (activeTab() === 'matrix') {
+    <div sectionActions class="section-actions">
+      <button
+        type="button"
+        class="print-btn"
+        [disabled]="!canExportMatrix()"
+        (click)="exportMatrixExcel()"
+      >Экспорт Excel</button>
+    </div>
+  }
+
+  <p class="settings-hint">
+
+    Обновлено: <strong>{{ metaUpdatedAt() }}</strong>.
+
+    Справочники: <strong>{{ availableProjects().length }}</strong> проектов в {{ portfolioLabel }},
+
+    <strong>{{ availablePersons().length }}</strong> участников (ref_project, ref_person).
+
+  </p>
+
+
+
+  <div class="settings-tabs-wrap">
+
+    <app-tab-bar [tabs]="mainTabs" [activeTab]="activeTab()" (tabChange)="onMainTabChange($event)" />
+
+  </div>
+
+
+
+  @if (activeTab() === 'matrix') {
+
+    <p class="settings-hint settings-matrix-hint">
+
+      Матрица «проект × роль» по всем проектным командам. Редактирование состава — на вкладке «Настройки».
+
+    </p>
+
+
+
+    @if (matrixLoading()) {
+
+      <p class="settings-hint">Загрузка актуальных данных…</p>
+
+    } @else if (matrixLoadError()) {
+
+      <p class="settings-status err">{{ matrixLoadError() }}</p>
+
+    }
+
+
+
+    @if (!matrixLoading() && teams().length) {
+
+      @for (team of teams(); track team.id) {
+
+        <section class="settings-matrix-team">
+
+          <header class="settings-matrix-team-head">
+
+            <h3 class="settings-matrix-team-title">{{ team.name }}</h3>
+
+            @if (team.team_lead.full_name) {
+
+              <span class="settings-matrix-team-lead">
+
+                Руководитель: {{ formatShortName(team.team_lead.full_name) }}
+
+              </span>
+
+            }
+
+          </header>
+
+
+
+          @if (activeProjects(team).length) {
+
+            <div class="settings-matrix-wrap">
+
+              <table class="settings-matrix-table">
+
+                <thead>
+
+                  <tr>
+
+                    <th class="settings-matrix-project-col">Проект</th>
+
+                    @for (role of memberRoles; track role) {
+
+                      <th>{{ memberRoleLabels[role] }}</th>
+
+                    }
+
+                  </tr>
+
+                </thead>
+
+                <tbody>
+
+                  @for (project of activeProjects(team); track project.id) {
+
+                    <tr>
+
+                      <th scope="row" class="settings-matrix-project-col">{{ project.name }}</th>
+
+                      @for (role of memberRoles; track role) {
+
+                        <td class="settings-matrix-cell settings-matrix-cell--readonly">
+
+                          @if (matrixCellDisplay(team, project.id!, role); as display) {
+
+                            @if (display.mode === 'grouped') {
+
+                              @for (group of display.groups; track group.funcRole) {
+
+                                <div class="settings-matrix-func-group">
+
+                                  <span class="settings-matrix-func-group-label">{{ group.label }}</span>
+
+                                  @for (item of group.items; track assignmentKey(item.project_id, item.role, item.person_name)) {
+
+                                    <span
+
+                                      class="settings-person-label"
+
+                                      [class.settings-person-label--involved]="isInvolvedAssignment(item)"
+
+                                      [title]="formatPersonTooltip(team, item.person_name, item.role)"
+
+                                    >{{ formatShortName(item.person_name) }}</span>
+
+                                  }
+
+                                </div>
+
+                              } @empty {
+
+                                <span class="settings-label-empty">—</span>
+
+                              }
+
+                            } @else {
+
+                              @for (item of display.items; track assignmentKey(item.project_id, item.role, item.person_name)) {
+
+                                <span
+
+                                  class="settings-person-label"
+
+                                  [title]="formatPersonTooltip(team, item.person_name, item.role)"
+
+                                >{{ formatShortName(item.person_name) }}</span>
+
+                              } @empty {
+
+                                <span class="settings-label-empty">—</span>
+
+                              }
+
+                            }
+
+                          }
+
+                        </td>
+
+                      }
+
+                    </tr>
+
+                  }
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+          } @else {
+
+            <p class="settings-hint">Портфель проектов пуст.</p>
+
+          }
+
+        </section>
+
+      }
+
+    } @else if (!matrixLoading()) {
+
+      <p class="settings-hint">Нет проектных команд.</p>
+
+    }
+
+  } @else {
+
+    <div class="settings-toolbar">
+
+      <button type="button" class="filter-btn" [disabled]="saving()" (click)="save()">Сохранить</button>
+
+      <button type="button" class="filter-btn secondary" [disabled]="saving()" (click)="load()">Перезагрузить</button>
+
+      <button type="button" class="filter-btn secondary" (click)="addTeam()">+ Команда</button>
+
+      <span class="settings-status" [class.ok]="statusKind() === 'ok'" [class.err]="statusKind() === 'err'">{{
+
+        statusText()
+
+      }}</span>
+
+    </div>
+
+
+
+    @if (teams().length) {
+
+      <div class="settings-tabs-wrap settings-team-tabs">
+
+        <app-tab-bar
+
+          [tabs]="settingsTeamTabs()"
+
+          [activeTab]="settingsTeamId()"
+
+          (tabChange)="onSettingsTeamTabChange($event)"
+
+        />
+
+      </div>
+
+
+
+      @if (settingsTeam(); as team) {
+
+        @let teamIdx = settingsTeamIndex();
+
+        <div class="settings-team-card">
+
+          <div class="settings-team-head">
+
+            <div class="settings-field settings-field--grow">
+
+              <label>Название команды</label>
+
+              <input
+
+                type="text"
+
+                [ngModel]="team.name"
+
+                (ngModelChange)="updateTeamName(teamIdx, $event)"
+
+              />
+
+            </div>
+
+            <div class="settings-field settings-field--id">
+
+              <label>ID</label>
+
+              <input type="text" [ngModel]="team.id" readonly />
+
+            </div>
+
+            <span class="settings-team-summary">
+
+              {{ selectedProjectsCount(team) }} проектов ·
+
+              {{ team.technologists.length }} техн. ·
+
+              {{ team.developers.length }} разраб. ·
+
+              {{ team.testers.length }} тест.
+
+            </span>
+
+            <button type="button" class="filter-btn secondary" (click)="removeTeam(teamIdx)">Удалить</button>
+
+          </div>
+
+
+
+          <div class="settings-team-body">
+
+            <h4>Руководитель команды разработки</h4>
+
+            @if (availablePersons().length) {
+
+              <div class="settings-grid">
+
+                <div class="settings-field">
+
+                  <label>Участник (ref_person)</label>
+
+                  <select
+
+                    [ngModel]="team.team_lead.full_name"
+
+                    (ngModelChange)="setTeamLead(teamIdx, $event)"
+
+                  >
+
+                    <option value="">— не выбран —</option>
+
+                    @for (person of sortedAvailablePersons(); track person.id) {
+
+                      <option [ngValue]="person.full_name" [title]="person.full_name">{{ formatShortName(person.full_name) }}</option>
+
+                    }
+
+                  </select>
+
+                </div>
+
+                <div class="settings-field">
+
+                  <label>Логин OpenProject</label>
+
+                  <input type="text" [value]="teamLeadLogin(team)" readonly />
+
+                </div>
+
+              </div>
+
+            } @else {
+
+              <p class="settings-hint">Справочник ref_person пуст. Сначала выполните загрузку данных OpenProject (ETL).</p>
+
+            }
+
+
+
+            <div class="settings-subhead">
+
+              <h4>{{ portfolioLabel }} ({{ selectedProjectsCount(team) }})</h4>
+
+              <button
+
+                type="button"
+
+                class="filter-btn secondary"
+
+                [disabled]="!availableProjects().length"
+
+                (click)="openPicker(teamIdx, 'projects')"
+
+              >Выбрать…</button>
+
+            </div>
+
+            <div class="settings-label-row">
+
+              @for (project of activeProjects(team); track project.id) {
+
+                <span class="badge badge-blue">{{ project.name }}</span>
+
+              } @empty {
+
+                <span class="settings-label-empty">Не выбрано</span>
+
+              }
+
+            </div>
+
+
+
+            @for (role of memberRoles; track role) {
+
+              <div class="settings-subhead">
+
+                <h4>{{ memberRoleLabels[role] }} ({{ activeMembers(team, role).length }})</h4>
+
+                <button
+
+                  type="button"
+
+                  class="filter-btn secondary"
+
+                  [disabled]="!availablePersons().length"
+
+                  (click)="openPicker(teamIdx, role)"
+
+                >Выбрать…</button>
+
+              </div>
+
+              <div class="settings-label-row">
+
+                @for (member of activeMembers(team, role); track member.full_name) {
+
+                  <button
+
+                    type="button"
+
+                    class="settings-person-label settings-person-label--btn"
+
+                    [class.settings-person-label--involved]="isInvolvedPerson(team, role, member.full_name)"
+
+                    [title]="formatPersonTooltip(team, member.full_name, role)"
+
+                    (click)="openMemberProjectsEditor(teamIdx, role, member.full_name)"
+
+                  >{{ formatShortName(member.full_name) }}</button>
+
+                } @empty {
+
+                  <span class="settings-label-empty">Не выбрано</span>
+
+                }
+
+              </div>
+
+            }
+
+          </div>
+
+        </div>
+
+      }
+
+    } @else {
+
+      <p class="settings-hint">Нет проектных команд. Нажмите «+ Команда».</p>
+
+    }
+
+  }
+
+</app-section-wrapper>
+
+
+
+@if (pickerOpen()) {
+
+  <div class="modal-overlay open" (click)="closePicker()">
+
+    <div class="modal settings-picker-modal" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+
+        <h3>{{ pickerTitle() }}</h3>
+
+        <button type="button" class="modal-close" (click)="closePicker()">&times;</button>
+
+      </div>
+
+      <div class="modal-body">
+
+        <input
+
+          type="text"
+
+          class="search-box settings-picker-search"
+
+          placeholder="Поиск…"
+
+          [ngModel]="pickerFilter()"
+
+          (ngModelChange)="pickerFilter.set($event)"
+
+        />
+
+        <div class="settings-picker-bulk">
+
+          <button type="button" class="filter-btn secondary" (click)="selectAllPickerItems()">Выбрать все</button>
+
+          <button type="button" class="filter-btn secondary" (click)="clearPickerItems()">Снять все</button>
+
+        </div>
+
+        <div class="settings-picker-list">
+
+          @for (item of filteredPickerItems(); track item.key) {
+
+            <label class="settings-picker-item">
+
+              <input
+
+                type="checkbox"
+
+                [checked]="isPickerItemSelected(item.key)"
+
+                (change)="togglePickerItem(item.key, $any($event.target).checked)"
+
+              />
+
+              <span>{{ item.label }}</span>
+
+            </label>
+
+          } @empty {
+
+            <p class="settings-hint">Ничего не найдено</p>
+
+          }
+
+        </div>
+
+        <div class="settings-picker-actions">
+
+          <span class="settings-hint">Выбрано: {{ pickerDraft().size }}</span>
+
+          <button type="button" class="filter-btn secondary" (click)="closePicker()">Отмена</button>
+
+          <button type="button" class="filter-btn" (click)="applyPicker()">Применить</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+}
+
+
+
+@if (memberProjectsOpen()) {
+
+  <div class="modal-overlay open" (click)="closeMemberProjectsEditor()">
+
+    <div class="modal settings-picker-modal" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+
+        <h3>
+
+          Проекты портфеля ·
+
+          {{ memberProjectsEditor()?.personName ? formatShortName(memberProjectsEditor()!.personName) : '' }}
+
+        </h3>
+
+        <button type="button" class="modal-close" (click)="closeMemberProjectsEditor()">&times;</button>
+
+      </div>
+
+      <div class="modal-body">
+
+        <div class="settings-picker-bulk">
+
+          <button type="button" class="filter-btn secondary" (click)="selectAllMemberProjects()">Выбрать все</button>
+
+          <button type="button" class="filter-btn secondary" (click)="clearMemberProjects()">Снять все</button>
+
+        </div>
+
+        <div class="settings-picker-list">
+
+          @for (project of memberProjectsPortfolio(); track project.id) {
+
+            <label class="settings-picker-item">
+
+              <input
+
+                type="checkbox"
+
+                [checked]="isMemberProjectSelected(project.id!)"
+
+                (change)="toggleMemberProject(project.id!, $any($event.target).checked)"
+
+              />
+
+              <span>{{ project.name }}</span>
+
+            </label>
+
+          } @empty {
+
+            <p class="settings-hint">Сначала выберите проекты в портфеле команды.</p>
+
+          }
+
+        </div>
+
+        @if (memberProjectsEditor()?.role === 'developers') {
+
+          <div class="settings-editor-extra">
+
+            <div class="settings-editor-block">
+
+              <span class="settings-editor-label">Функциональная роль</span>
+
+              <div class="settings-checkbox-row">
+
+                @for (funcRole of devFuncRoles; track funcRole) {
+
+                  <label class="settings-inline-check">
+
+                    <input
+
+                      type="checkbox"
+
+                      [checked]="isMemberFuncRoleSelected(funcRole)"
+
+                      (change)="toggleMemberFuncRole(funcRole, $any($event.target).checked)"
+
+                    />
+
+                    {{ devFuncRoleLabels[funcRole] }}
+
+                  </label>
+
+                }
+
+              </div>
+
+            </div>
+
+            <div class="settings-editor-block">
+
+              <span class="settings-editor-label">Тип участия</span>
+
+              <div class="settings-radio-row">
+
+                @for (opt of participationOptions; track opt.id) {
+
+                  <label class="settings-inline-check">
+
+                    <input
+
+                      type="radio"
+
+                      name="memberParticipation"
+
+                      [value]="opt.id"
+
+                      [ngModel]="memberProjectsParticipation()"
+
+                      (ngModelChange)="memberProjectsParticipation.set($event)"
+
+                    />
+
+                    {{ opt.label }}
+
+                  </label>
+
+                }
+
+              </div>
+
+            </div>
+
+          </div>
+
+        }
+
+        <div class="settings-picker-actions">
+
+          <span class="settings-hint">Выбрано: {{ memberProjectsDraft().size }}</span>
+
+          <button type="button" class="filter-btn secondary" (click)="closeMemberProjectsEditor()">Отмена</button>
+
+          <button type="button" class="filter-btn" (click)="applyMemberProjectsEditor()">Применить</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+}
+
+
+
+@if (cellEditorOpen()) {
+
+  <div class="modal-overlay open" (click)="closeCellEditor()">
+
+    <div class="modal settings-picker-modal settings-cell-modal" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+
+        <h3>{{ cellEditorTitle() }}</h3>
+
+        <button type="button" class="modal-close" (click)="closeCellEditor()">&times;</button>
+
+      </div>
+
+      <div class="modal-body">
+
+        @if (cellEditorRoster().length) {
+
+          @for (person of cellEditorRoster(); track person.full_name) {
+
+            <div class="settings-cell-person">
+
+              <label class="settings-picker-item settings-cell-person-head">
+
+                <input
+
+                  type="checkbox"
+
+                  [checked]="isPersonInCellDraft(person.full_name)"
+
+                  (change)="toggleCellPerson(person.full_name, $any($event.target).checked)"
+
+                />
+
+                <span>{{ formatShortName(person.full_name) }}</span>
+
+              </label>
+
+              @if (cellEditor()?.role === 'developers' && isPersonInCellDraft(person.full_name)) {
+
+                <div class="settings-cell-person-extra">
+
+                  <div class="settings-checkbox-row">
+
+                    @for (funcRole of devFuncRoles; track funcRole) {
+
+                      <label class="settings-inline-check">
+
+                        <input
+
+                          type="checkbox"
+
+                          [checked]="cellDraftForPerson(person.full_name)?.func_roles?.includes(funcRole)"
+
+                          (change)="toggleCellFuncRole(person.full_name, funcRole, $any($event.target).checked)"
+
+                        />
+
+                        {{ devFuncRoleLabels[funcRole] }}
+
+                      </label>
+
+                    }
+
+                  </div>
+
+                  <div class="settings-radio-row">
+
+                    @for (opt of participationOptions; track opt.id) {
+
+                      <label class="settings-inline-check">
+
+                        <input
+
+                          type="radio"
+
+                          [name]="'cellPart-' + person.full_name"
+
+                          [value]="opt.id"
+
+                          [checked]="cellDraftForPerson(person.full_name)?.participation_type === opt.id"
+
+                          (change)="setCellParticipation(person.full_name, opt.id)"
+
+                        />
+
+                        {{ opt.label }}
+
+                      </label>
+
+                    }
+
+                  </div>
+
+                </div>
+
+              }
+
+            </div>
+
+          }
+
+        } @else {
+
+          <p class="settings-hint">Сначала добавьте участников роли на вкладке «Настройки».</p>
+
+        }
+
+        <div class="settings-picker-actions">
+
+          <button type="button" class="filter-btn secondary" (click)="closeCellEditor()">Отмена</button>
+
+          <button type="button" class="filter-btn" (click)="applyCellEditor()">Применить</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+}
+
+

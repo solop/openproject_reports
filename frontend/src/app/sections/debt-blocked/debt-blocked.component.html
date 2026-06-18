@@ -1,0 +1,39 @@
+<app-section-wrapper [title]="title" [desc]="desc" helpSectionId="debt-blocked">
+  <div sectionActions class="section-actions">
+    <button type="button" class="print-btn" [disabled]="!canExport()" (click)="exportHtml()">Экспорт HTML</button>
+  </div>
+
+  <p class="filter-exempt">
+    Фильтр периода в шапке не применяется — учитываются все {{ totalTasksAll() }} задач выгрузки.
+  </p>
+
+  <div class="debt-tabs-wrap">
+    <app-tab-bar [tabs]="tabs" [activeTab]="activeTab()" (tabChange)="onTabChange($event)" />
+    <div class="debt-tab-panels">
+      @for (tab of tabs; track tab.id) {
+        <div class="debt-tab-panel" [class.active]="activeTab() === tab.id">
+          @if (activeTab() === tab.id) {
+            <p class="desc">Задач в срезе: <strong>{{ slice().total }}</strong></p>
+            @if (slice().total) {
+              <h4 class="subtitle">По статусам</h4>
+              <app-simple-count-table [rows]="slice().by_status" nameCol="Статус" />
+              <h4 class="subtitle">По проектам</h4>
+              <app-simple-count-table [rows]="slice().by_project" nameCol="Проект" />
+              <h4 class="subtitle">Статус → проект</h4>
+              <app-cross-tab-table
+                [rows]="slice().by_status_projects"
+                keyField="Статус"
+                [idPrefix]="crossTabPrefix()"
+              />
+              <p class="desc">
+                <app-task-count-link [taskIds]="slice().task_ids" label="Показать все" />
+              </p>
+            } @else {
+              <p class="desc" style="color: var(--muted)">Нет задач в этом срезе.</p>
+            }
+          }
+        </div>
+      }
+    </div>
+  </div>
+</app-section-wrapper>

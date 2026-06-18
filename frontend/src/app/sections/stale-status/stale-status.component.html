@@ -1,0 +1,22 @@
+<app-section-wrapper [title]="title" [desc]="desc" [helpSectionId]="helpSectionId">
+  <div sectionActions class="section-actions">
+    <button type="button" class="print-btn" [disabled]="!canExport()" (click)="exportHtml()">Экспорт HTML</button>
+  </div>
+
+  <p class="filter-exempt">
+    Фильтр периода в шапке не применяется. Учитываются только задачи, созданные с {{ metricsMinCreated }}.
+    Последняя смена статуса — за последние {{ staleScopeDays }} дней (не старше года).
+  </p>
+
+  <p class="desc">
+    На дату отчёта ({{ stale().reference_date }}): задачи с историей статусов, у которых
+    <strong>последняя смена статуса</strong> не раньше <strong>{{ stale().scope_from_date }}</strong> и раньше
+    <strong>{{ stale().cutoff_date }}</strong>. Всего: <strong>{{ stale().total }}</strong>.
+  </p>
+
+  <app-cross-tab-table [rows]="stale().by_status_projects" keyField="Статус" />
+
+  <p class="desc">
+    <app-task-count-link [taskIds]="stale().task_ids" label="Показать все" />
+  </p>
+</app-section-wrapper>

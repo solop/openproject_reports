@@ -1,0 +1,32 @@
+<nav class="sidebar">
+  @for (group of navGroups(); track group.label; let gi = $index) {
+    <div
+      class="nav-group"
+      [class.collapsed]="isCollapsed(gi, group)"
+    >
+      @if (group.collapsible) {
+        <button
+          type="button"
+          class="nav-group-label nav-group-toggle"
+          (click)="toggleGroup(gi, group)"
+        >
+          <span class="nav-group-chevron">▼</span>{{ group.label }}
+        </button>
+      } @else {
+        <div class="nav-group-label">{{ group.label }}</div>
+      }
+
+      <div class="nav-group-items">
+        @for (item of group.items; track item.id) {
+          <a
+            class="nav-item"
+            [routerLink]="['/', item.id]"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="onNavClick(gi)"
+          >{{ item.title }}</a>
+        }
+      </div>
+    </div>
+  }
+</nav>

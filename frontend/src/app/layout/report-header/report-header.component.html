@@ -1,0 +1,88 @@
+<div class="header">
+  <h1>Отчёт по проектам GVC</h1>
+  <div class="meta">{{ metaText() }}</div>
+
+  @if (!hideStats) {
+    <div class="stats-bar">
+      <div class="stats-cards">
+        @for (card of statCards(); track card.label) {
+          <div class="stat-card">
+            <div class="value">
+              @if (card.kind === 'tasks') {
+                <app-task-count-link
+                  [taskIds]="card.taskIds ?? []"
+                  [label]="card.value"
+                  [title]="card.modalTitle"
+                />
+              } @else {
+                <span
+                  class="clickable"
+                  [title]="card.modalTitle"
+                  (click)="openDirectory(card.kind, card.modalTitle, card.value)"
+                >{{ card.value }}</span>
+              }
+            </div>
+            <div class="label">{{ card.label }}</div>
+          </div>
+        }
+      </div>
+
+      <div class="header-actions">
+        <div class="header-filter">
+          <div class="filter-mode" role="group" aria-label="Режим фильтра по дате">
+            <button
+              type="button"
+              class="filter-mode-btn"
+              [class.active]="filter.mode() === 'created'"
+              title="Фильтр по дате создания задачи"
+              (click)="setMode('created')"
+            >Создано</button>
+            <button
+              type="button"
+              class="filter-mode-btn"
+              [class.active]="filter.mode() === 'status_changed'"
+              title="Фильтр по дате последней смены статуса"
+              (click)="setMode('status_changed')"
+            >Смена статуса</button>
+          </div>
+          <span class="filter-label">Период</span>
+          <input
+            type="date"
+            aria-label="Дата с"
+            title="Дата с"
+            [value]="filter.fromDate()"
+            (change)="onFromChange($event)"
+          >
+          <span class="filter-sep">—</span>
+          <input
+            type="date"
+            aria-label="Дата по"
+            title="Дата по"
+            [value]="filter.toDate()"
+            (change)="onToChange($event)"
+          >
+          @for (p of presets; track p.id) {
+            <button
+              type="button"
+              class="filter-btn secondary filter-preset"
+              [title]="p.title"
+              (click)="setPreset(p.id)"
+            >{{ p.label }}</button>
+          }
+        </div>
+
+        <div class="header-export">
+          <button
+            type="button"
+            class="filter-btn header-export-btn"
+            [disabled]="filter.fullExporting()"
+            title="Собрать все разделы отчёта в один HTML-файл с оглавлением"
+            (click)="exportFullHtml()"
+          >{{ filter.fullExporting() ? 'Экспорт…' : 'Экспорт всего HTML' }}</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="filter-hint-line">{{ filter.hint() || filter.filterDesc() }}</p>
+  }
+</div>

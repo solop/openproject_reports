@@ -1,0 +1,485 @@
+@if (modal.open()) {
+  <div
+    class="modal-overlay open"
+    id="modal-overlay"
+    (click)="onOverlayClick($event)"
+  >
+    <div class="modal" [class.modal--task-detail]="modal.mode() === 'task-detail'">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <button
+            type="button"
+            class="modal-back"
+            [class.visible]="modal.mode() === 'task-detail'"
+            [title]="backButtonTitle()"
+            (click)="goBack()"
+          >← Назад</button>
+          <h3>{{ modal.title() }}</h3>
+        </div>
+        <button type="button" class="modal-close" (click)="close()">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        @if (modal.mode() !== 'task-detail') {
+          <input
+            type="text"
+            class="search-box"
+            id="modal-search"
+            [placeholder]="modal.mode() === 'directory' ? 'Поиск по названию...' : 'Поиск по ID, теме, проекту, автору, статусу...'"
+            [value]="modal.searchQuery()"
+            (input)="onSearchInput($event)"
+          >
+        }
+
+        <div id="modal-table-wrap">
+          @switch (modal.mode()) {
+            @case ('tasks') {
+              @if (filteredTasks().length) {
+                <table>
+                  <thead>
+                    <tr>
+                      @if (hasMetricChanges()) {
+                        <th>Δ</th>
+                      }
+                      <th>ID</th>
+                      <th>Проект</th>
+                      <th class="subject">Тема</th>
+                      <th>Статус</th>
+                      <th>Автор</th>
+                      <th>Технолог</th>
+                      <th>Разработчик</th>
+                      <th>Тестировщик</th>
+                      <th>Создано</th>
+                      <th>Обновлено</th>
+                      <th>Прогресс</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (t of filteredTasks(); track t.id) {
+                      <tr>
+                        @if (hasMetricChanges()) {
+                          <td>
+                            @if (taskMetricChange(t.id); as change) {
+                              <span
+                                class="task-metric-change"
+                                [class.task-metric-change--added]="change === 'added'"
+                                [class.task-metric-change--removed]="change === 'removed'"
+                              >{{ metricChangeLabel(change) }}</span>
+                            }
+                          </td>
+                        }
+                        <td>
+                          <span
+                            class="task-detail-link"
+                            title="История статусов"
+                            (click)="openTaskDetail(t.id)"
+                          >#{{ t.id }}</span>
+                        </td>
+                        <td>{{ t.project }}</td>
+                        <td class="subject">{{ t.subject }}</td>
+                        <td><app-status-badge [status]="t.status" /></td>
+                        <td class="author" [title]="t.author">{{ t.author }}</td>
+                        <td>{{ t.technologist }}</td>
+                        <td>{{ t.developer }}</td>
+                        <td>{{ t.tester }}</td>
+                        <td>{{ t.created }}</td>
+                        <td>{{ t.updated }}</td>
+                        <td><app-progress-bar [value]="t.progress" /></td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              } @else {
+                <p style="color:var(--muted)">Нет задач для отображения</p>
+              }
+            }
+
+            @case ('directory') {
+              @if (filteredDirectoryRows().length) {
+                <table>
+                  <thead>
+                    <tr>
+                      <th>{{ directoryColumnLabel() }}</th>
+                      <th>Задач</th>
+                      <th>Список задач</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (row of filteredDirectoryRows(); track row.name) {
+                      <tr>
+                        <td>{{ row.name }}</td>
+                        <td>{{ row.count }}</td>
+                        <td>
+                          <app-task-count-link
+                            [taskIds]="row.task_ids"
+                            [title]="row.name"
+                          />
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              } @else {
+                <p style="color:var(--muted)">Ничего не найдено</p>
+              }
+            }
+
+            @case ('task-detail') {
+              @if (detailLoading()) {
+                <p style="color:var(--muted)">Загрузка истории…</p>
+              } @else if (detailError()) {
+                <p style="color:var(--danger)">Не удалось загрузить историю: {{ detailError() }}</p>
+              } @else {
+                @if (currentTask(); as task) {
+                <div class="task-detail-hierarchy-top">
+                  @if (ancestorChain().length) {
+                    <div class="ancestor-chain">
+                      @for (node of ancestorChain(); track node.id; let idx = $index) {
+                        @if (idx > 0) {
+                          <span class="ancestor-sep">→</span>
+                        }
+                        <span
+                          class="task-detail-link"
+                          [title]="node.subject"
+                          (click)="openTaskDetail(node.id)"
+                        >
+                          @if (node.type && node.type !== '—') {
+                            <span class="badge badge-blue">{{ node.type }}</span>
+                          }
+                          #{{ node.id }} {{ node.subject }}
+                        </span>
+                      }
+                    </div>
+                  } @else {
+                    <span class="task-detail-empty">Родитель не определен</span>
+                  }
+                </div>
+
+                <div class="task-detail-header">
+                  <h4 class="task-detail-subject">{{ task.subject }}</h4>
+                </div>
+
+                <div class="task-detail-main-tabs" role="tablist">
+                  <button
+                    type="button"
+                    class="task-detail-main-tab"
+                    [class.active]="taskMainTab() === 'main'"
+                    role="tab"
+                    [attr.aria-selected]="taskMainTab() === 'main'"
+                    (click)="setTaskMainTab('main')"
+                  >Основные сведения</button>
+                  <button
+                    type="button"
+                    class="task-detail-main-tab"
+                    [class.active]="taskMainTab() === 'children'"
+                    role="tab"
+                    [attr.aria-selected]="taskMainTab() === 'children'"
+                    (click)="setTaskMainTab('children')"
+                  >Дочерние задачи ({{ childTasks().length }})</button>
+                  <button
+                    type="button"
+                    class="task-detail-main-tab"
+                    [class.active]="taskMainTab() === 'history'"
+                    role="tab"
+                    [attr.aria-selected]="taskMainTab() === 'history'"
+                    (click)="setTaskMainTab('history')"
+                  >История</button>
+                  <button
+                    type="button"
+                    class="task-detail-main-tab"
+                    [class.active]="taskMainTab() === 'analytics'"
+                    role="tab"
+                    [attr.aria-selected]="taskMainTab() === 'analytics'"
+                    (click)="setTaskMainTab('analytics')"
+                  >Аналитика</button>
+                  <button
+                    type="button"
+                    class="task-detail-main-tab"
+                    [class.active]="taskMainTab() === 'json'"
+                    role="tab"
+                    [attr.aria-selected]="taskMainTab() === 'json'"
+                    (click)="setTaskMainTab('json')"
+                  >JSON OpenProject</button>
+                </div>
+
+                @if (taskMainTab() === 'main') {
+                <div class="task-detail-card">
+                  <div class="task-detail-columns">
+                    <section class="task-detail-block">
+                      <h5 class="task-detail-block-title">Роли</h5>
+                      <dl class="task-detail-fields">
+                        <div><dt>Разработчик</dt><dd>{{ task.developer }}</dd></div>
+                        <div><dt>Технолог</dt><dd>{{ task.technologist }}</dd></div>
+                        <div><dt>Тестировщик</dt><dd>{{ task.tester }}</dd></div>
+                        <div><dt>Автор</dt><dd>{{ task.author }}</dd></div>
+                        <div><dt>Назначенный</dt><dd>{{ task.assignee || '—' }}</dd></div>
+                        <div><dt>Проектная команда</dt><dd>{{ task.project_team || '—' }}</dd></div>
+                      </dl>
+                    </section>
+
+                    <section class="task-detail-block">
+                      <h5 class="task-detail-block-title">Даты</h5>
+                      <dl class="task-detail-fields">
+                        <div><dt>Дата начала</dt><dd>{{ task.start_date || '—' }}</dd></div>
+                        <div><dt>Дата окончания</dt><dd>{{ task.due_date || '—' }}</dd></div>
+                        <div><dt>Смена статуса</dt><dd>{{ task.last_status_changed || '—' }}</dd></div>
+                        <div><dt>Создано</dt><dd>{{ task.created }}</dd></div>
+                        <div><dt>Обновлено</dt><dd>{{ task.updated }}</dd></div>
+                      </dl>
+                    </section>
+
+                    <section class="task-detail-block">
+                      <h5 class="task-detail-block-title">Информация по задаче</h5>
+                      <dl class="task-detail-fields">
+                        <div><dt>Проект</dt><dd>{{ task.project }}</dd></div>
+                        <div><dt>Статус</dt><dd><app-status-badge [status]="task.status" /></dd></div>
+                        <div><dt>Тип</dt><dd>{{ task.type || '—' }}</dd></div>
+                        <div><dt>Приоритет</dt><dd>{{ task.priority || '—' }}</dd></div>
+                        <div class="task-detail-field-progress">
+                          <dt>Прогресс</dt>
+                          <dd>
+                            <app-progress-bar [value]="task.progress" [inline]="true" />
+                          </dd>
+                        </div>
+                      </dl>
+                    </section>
+                  </div>
+
+                  @if (task.description) {
+                    <div class="task-detail-section">
+                      <h5 class="task-detail-section-title">Описание</h5>
+                      <div class="task-detail-description">{{ task.description }}</div>
+                    </div>
+                  }
+
+                  @if (task.attachments?.length) {
+                    <div class="task-detail-section">
+                      <h5 class="task-detail-section-title">Приложенные файлы ({{ task.attachments!.length }})</h5>
+                      <ul class="task-attachments-list">
+                        @for (file of task.attachments; track file) {
+                          <li>{{ file }}</li>
+                        }
+                      </ul>
+                    </div>
+                  }
+                </div>
+                }
+
+                @if (taskMainTab() === 'children') {
+                <div class="task-detail-tab-panel">
+                  @if (childTasks().length) {
+                    <table class="history-table">
+                      <thead>
+                        <tr>
+                          <th>ID</th>
+                          <th>Тип</th>
+                          <th>Проект</th>
+                          <th class="subject">Тема</th>
+                          <th>Статус</th>
+                          <th>Обновлено</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        @for (child of childTasks(); track child.id) {
+                          <tr>
+                            <td>
+                              <span
+                                class="task-detail-link"
+                                title="Открыть задачу"
+                                (click)="openTaskDetail(child.id)"
+                              >#{{ child.id }}</span>
+                            </td>
+                            <td>{{ child.type || '—' }}</td>
+                            <td>{{ child.project }}</td>
+                            <td class="subject">{{ child.subject }}</td>
+                            <td><app-status-badge [status]="child.status" /></td>
+                            <td>{{ child.updated }}</td>
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  } @else {
+                    <p style="color:var(--muted)">У этой задачи нет дочерних задач в выгрузке.</p>
+                  }
+                </div>
+                }
+
+                @if (taskMainTab() === 'history') {
+                <div class="task-detail-tab-panel">
+                <h4 class="history-title">История по задаче</h4>
+                <div class="detail-tabs" role="tablist">
+                  <button
+                    type="button"
+                    class="detail-tab"
+                    [class.active]="detailTab() === 'status'"
+                    role="tab"
+                    [attr.aria-selected]="detailTab() === 'status'"
+                    (click)="setDetailTab('status')"
+                  >История статусов ({{ statusHistory().length }})</button>
+                  <button
+                    type="button"
+                    class="detail-tab"
+                    [class.active]="detailTab() === 'full'"
+                    role="tab"
+                    [attr.aria-selected]="detailTab() === 'full'"
+                    (click)="setDetailTab('full')"
+                  >Полная история ({{ fullHistoryLineCount() }})</button>
+                </div>
+
+                <div
+                  class="detail-tab-panel"
+                  [class.active]="detailTab() === 'status'"
+                  id="detail-panel-status"
+                  role="tabpanel"
+                >
+                  @if (statusHistory().length) {
+                    <table class="history-table">
+                      <thead>
+                        <tr>
+                          <th>Дата</th>
+                          <th>Было</th>
+                          <th></th>
+                          <th>Стало</th>
+                          <th>Исполнитель</th>
+                          <th></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        @for (h of statusHistory(); track h.changed_at + h.to_status) {
+                          <tr>
+                            <td>{{ h.changed_at }}</td>
+                            <td>{{ h.from_status }}</td>
+                            <td class="history-arrow">→</td>
+                            <td><app-status-badge [status]="h.to_status" /></td>
+                            <td>{{ h.assignee }}</td>
+                            <td>
+                              @if (h.assignee_simultaneous) {
+                                <span class="history-flag">+ смена исполнителя</span>
+                              }
+                            </td>
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  } @else {
+                    <p style="color:var(--muted)">История смен статусов для этой задачи не найдена в status_history.json</p>
+                  }
+                </div>
+
+                <div
+                  class="detail-tab-panel"
+                  [class.active]="detailTab() === 'full'"
+                  id="detail-panel-full"
+                  role="tabpanel"
+                >
+                  @if (fullHistoryRows().length) {
+                    <table class="history-table">
+                      <thead>
+                        <tr>
+                          <th>Дата</th>
+                          <th>Автор</th>
+                          <th>Поле</th>
+                          <th>Было</th>
+                          <th>Стало</th>
+                          <th>Комментарий</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        @for (r of fullHistoryRows(); track $index) {
+                          <tr>
+                            <td>{{ r.date }}</td>
+                            <td>{{ r.user }}</td>
+                            <td>{{ r.field }}</td>
+                            <td>{{ r.from }}</td>
+                            <td>{{ r.to }}</td>
+                            <td class="history-comment">{{ r.comment }}</td>
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  } @else {
+                    <p style="color:var(--muted)">Полная история журнала OpenProject для этой задачи не найдена.</p>
+                  }
+                </div>
+                </div>
+                }
+
+                @if (taskMainTab() === 'analytics') {
+                <div class="task-detail-tab-panel task-detail-analytics">
+                  <h4 class="history-title">Время в статусах (суммарно)</h4>
+                  @if (statusDwellRows().length) {
+                    <div class="status-dwell-timeline">
+                      @for (row of statusDwellRows(); track row.status; let idx = $index) {
+                        <div
+                          class="status-dwell-segment-cell"
+                          [style.flex-grow]="row.ms"
+                          [title]="statusDwellTooltip(row)"
+                        >
+                          <div
+                            class="status-dwell-segment"
+                            [class]="'status-dwell-segment ' + statusDwellColor(row.status, idx)"
+                          ></div>
+                          <div class="status-dwell-segment-meta">
+                            <span class="status-dwell-duration">{{ formatStatusDuration(row.ms) }}</span>
+                            <span class="status-dwell-share">{{ formatStatusShare(row.share) }}</span>
+                          </div>
+                        </div>
+                      }
+                    </div>
+                    <div class="status-dwell-chart">
+                      @for (row of statusDwellRows(); track row.status; let idx = $index) {
+                        <div class="status-dwell-row" [title]="statusDwellTooltip(row)">
+                          <div class="status-dwell-label">
+                            <span
+                              class="status-dwell-badge"
+                              [class]="statusDwellColor(row.status, idx)"
+                            >{{ row.status }}</span>
+                          </div>
+                          <div class="status-dwell-bar-wrap">
+                            <div
+                              class="status-dwell-bar"
+                              [class]="'status-dwell-bar ' + statusDwellColor(row.status, idx)"
+                              [style.width.%]="row.share"
+                            ></div>
+                          </div>
+                          <div class="status-dwell-meta">
+                            <span class="status-dwell-duration">{{ formatStatusDuration(row.ms) }}</span>
+                            <span class="status-dwell-share">{{ formatStatusShare(row.share) }}</span>
+                          </div>
+                        </div>
+                      }
+                    </div>
+                  } @else {
+                    <p style="color:var(--muted)">Недостаточно данных для расчёта времени в статусах.</p>
+                  }
+                </div>
+                }
+
+                @if (taskMainTab() === 'json') {
+                <div class="task-detail-tab-panel">
+                  @if (jsonLoading()) {
+                    <p style="color:var(--muted)">Загрузка JSON из OpenProject…</p>
+                  } @else if (jsonError()) {
+                    <p style="color:var(--danger)">Не удалось загрузить JSON: {{ jsonError() }}</p>
+                  } @else if (jsonData()) {
+                    <div class="json-viewer-toolbar">
+                      <button type="button" class="json-copy-btn" (click)="copyJson()">{{ copyLabel() }}</button>
+                      <span class="json-size">{{ jsonSizeKb() }} KB · work_package + activities + relations</span>
+                    </div>
+                    <pre class="json-viewer" [id]="'json-viewer-' + task.id">{{ jsonText() }}</pre>
+                  } @else {
+                    <p style="color:var(--muted)">Полный JSON загружается при открытии этой вкладки.</p>
+                  }
+                </div>
+                }
+                } @else {
+                  <p style="color:var(--muted)">Задача не найдена</p>
+                }
+              }
+            }
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

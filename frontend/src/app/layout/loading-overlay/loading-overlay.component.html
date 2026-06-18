@@ -1,0 +1,9 @@
+<div class="report-loading-overlay">
+  <div class="report-loading-box">
+    <h2>Загрузка приложения…</h2>
+    <p>{{ data.loadingMessage() }}</p>
+    @if (data.loadError(); as err) {
+      <div class="report-error">{{ err }}</div>
+    }
+  </div>
+</div>

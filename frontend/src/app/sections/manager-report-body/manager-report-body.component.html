@@ -1,0 +1,82 @@
+<p class="desc">
+
+  <strong>{{ report.period.label }}</strong>
+
+  ({{ report.period.from_display }} — {{ report.period.to_display }}).
+
+  Снимок на {{ report.period.reference }}.
+
+</p>
+
+
+
+@if (showMetricCards) {
+
+  <app-manager-metric-cards
+
+    [summary]="report.summary"
+
+    [previousSummary]="report.summary_previous ?? null"
+
+    [previousDate]="report.summary_previous_date ?? null"
+
+    [showDelta]="showMetricDelta"
+
+    [showPeriodCreated]="showMetricDelta"
+
+    [periodScopeSuffix]="periodScopeSuffix"
+    [deltaScopeLabel]="deltaScopeLabel"
+
+  />
+
+}
+
+
+
+<h3 class="subtitle">Статистика по проектам</h3>
+
+<p class="desc">
+
+  Уникальные задачи, вошедшие в статус за период. «Новая» — по дате создания; остальные — по переходу в
+
+  статус из истории. Колонки «>2 нед.» и «>1 мес.» — снимок без движения на дату отчёта (задачи, созданные с
+
+  {{ metricsMinCreated }}).
+
+</p>
+
+
+
+<app-status-stats-table
+
+  [rows]="report.stats_by_project"
+
+  rowHeader="Проект"
+
+  [showTotal]="false"
+
+  [stale2wByProject]="report.stale_by_project_2w"
+
+  [stale1mByProject]="report.stale_by_project_1m"
+
+/>
+
+
+
+@if (showMetricCards) {
+
+  <p class="desc" style="color: var(--muted); margin-top: 16px">
+
+    «Без разработчика/технолога/тестировщика» — задачи, созданные с {{ metricsMinCreated }}; «(все/{{ periodScopeSuffix }})» — всего в метрике / создано за период отчёта.
+
+    «Тех. долг / стоп» и «Нарушение иерархии» — по всей выгрузке; второе число после «/» — созданные за {{ periodScopeLabel }}.
+
+    «Регрессия» — переходы статусов назад за период (технологи и разработчики).
+
+    Клик по числу открывает список задач.
+
+  </p>
+
+}
+
+

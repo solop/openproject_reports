@@ -1,0 +1,7 @@
+<app-section-wrapper [title]="title" [desc]="desc()" [helpSectionId]="helpSectionId">
+  <div sectionActions class="section-actions">
+    <button type="button" class="print-btn" [disabled]="!canExport()" (click)="exportHtml()">Экспорт HTML</button>
+  </div>
+
+  <app-rating-table [rows]="rows()" />
+</app-section-wrapper>

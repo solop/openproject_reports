@@ -1,0 +1,37 @@
+<app-section-wrapper [title]="title" [desc]="desc()" helpSectionId="exec-projects">
+  <div sectionActions class="section-actions">
+    <button type="button" class="print-btn" [disabled]="!canExport()" (click)="exportHtml()">Экспорт HTML</button>
+  </div>
+
+  <div class="executor-bucket-legend-wrap">
+    <p class="desc">
+      <strong>Запл.</strong> — запланировано, <strong>В раб.</strong> — в работе, <strong>Вып.</strong> — выполнено по
+      роли. {{ bucketLegendNote() }}
+    </p>
+    <ul class="desc executor-bucket-legend">
+      @for (rule of bucketLegend; track rule.role) {
+        <li>
+          <strong>{{ rule.role }}:</strong>
+          Запл. — {{ rule.planned }}; В раб. — {{ rule.in_progress }}; Вып. — {{ rule.done }}.
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="debt-tabs-wrap summary-type-tabs-wrap">
+    <app-tab-bar [tabs]="typeTabs" [activeTab]="activeTab()" (tabChange)="onTabChange($event)" />
+    <div class="debt-tab-panels">
+      @for (tab of typeTabs; track tab.id) {
+        <div class="debt-tab-panel" [class.active]="activeTab() === tab.id">
+          @if (activeTab() === tab.id) {
+            @if (rows().length) {
+              <app-executor-tree-table [rows]="rows()" [idPrefix]="idPrefix()" />
+            } @else {
+              <p style="color: var(--muted)">Нет задач, подходящих под правила классификации по ролям.</p>
+            }
+          }
+        </div>
+      }
+    </div>
+  </div>
+</app-section-wrapper>

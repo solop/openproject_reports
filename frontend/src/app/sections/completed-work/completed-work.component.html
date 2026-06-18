@@ -1,0 +1,144 @@
+<app-section-wrapper [title]="title" [desc]="desc()" helpSectionId="completed-work">
+  <div sectionActions class="section-actions">
+    <button type="button" class="print-btn" [disabled]="!canExport()" (click)="exportTxt()">Экспорт TXT</button>
+    <button type="button" class="print-btn" [disabled]="!canExport()" (click)="exportExcel()">Экспорт Excel</button>
+    <button type="button" class="print-btn" [disabled]="!canExport()" (click)="exportHtml()">Экспорт HTML</button>
+  </div>
+
+  <p class="desc">
+
+    Классификация «Вып.» — как в отчёте «Исполнители × проекты». В колонке «Выполненная работа» выводится тема
+
+    задачи (subject) без преобразований.
+
+  </p>
+
+
+
+  <div class="debt-tabs-wrap completed-work-tabs-wrap">
+
+    <app-tab-bar [tabs]="roleTabs" [activeTab]="activeTab()" (tabChange)="onTabChange($event)" />
+
+    <div class="debt-tab-panels">
+
+      @for (tab of roleTabs; track tab.id) {
+
+        <div class="debt-tab-panel" [class.active]="activeTab() === tab.id">
+
+          @if (activeTab() === tab.id) {
+
+            <p class="desc">
+
+              Уникальных задач: <strong>{{ roleData().total }}</strong>. Роль «{{ activeRole().role }}».
+
+            </p>
+
+            @if (rows().length) {
+
+              <div class="mgmt-stats-wrap">
+
+                <table class="mgmt-stats-table completed-work-table">
+
+                  <thead>
+
+                    <tr>
+
+                      <th>Исполнитель</th>
+
+                      <th>Выполненная работа</th>
+
+                    </tr>
+
+                  </thead>
+
+                  <tbody>
+
+                    @for (row of rows(); track row.name) {
+
+                      <tr>
+
+                        <td>
+
+                          {{ row.name }}<br />
+
+                          <span style="font-size: 0.78rem; color: var(--muted)">
+
+                            <app-task-count-link
+
+                              [taskIds]="row.task_ids"
+
+                              [label]="row.totalTasks + ' задач'"
+
+                              [modalTitle]="row.name + ' · ' + activeRole().role + ' · выполненные'"
+
+                            />
+
+                          </span>
+
+                        </td>
+
+                        <td>
+
+                          @for (proj of row.projects; track proj.project) {
+
+                            <div class="completed-work-project">
+
+                              <strong>{{ proj.project }}</strong>
+
+                              <ul class="completed-work-list">
+
+                                @for (item of proj.items; track item.id) {
+
+                                  <li>
+
+                                    <span
+
+                                      class="task-detail-link"
+
+                                      (click)="openTaskDetail(item.id)"
+
+                                      >{{ item.subject }}</span
+
+                                    >
+
+                                  </li>
+
+                                }
+
+                              </ul>
+
+                            </div>
+
+                          }
+
+                        </td>
+
+                      </tr>
+
+                    }
+
+                  </tbody>
+
+                </table>
+
+              </div>
+
+            } @else {
+
+              <p style="color: var(--muted)">Нет выполненных работ для этой роли в текущей выборке.</p>
+
+            }
+
+          }
+
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+
+</app-section-wrapper>
+
+

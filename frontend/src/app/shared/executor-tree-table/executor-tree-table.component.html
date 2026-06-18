@@ -1,0 +1,82 @@
+@if (!rows.length) {
+  <p style="color: var(--muted)">Нет задач, подходящих под правила классификации по ролям.</p>
+} @else {
+  <div class="mgmt-stats-wrap">
+    <table class="mgmt-stats-table">
+      <thead>
+        <tr>
+          <th>Исполнитель / проект</th>
+          <th>Роли</th>
+          @for (bucket of buckets; track bucket.key) {
+            <th [title]="bucket.label">{{ bucket.short }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows; track row.name; let idx = $index) {
+          @let sid = subId(idx);
+          <tr>
+            <td>
+              @if (hasProjects(row)) {
+                <button class="expand-btn" (click)="toggle(sid)">{{ expandLabel(sid) }}</button>
+              } @else {
+                <span class="expand-spacer"></span>
+              }
+              {{ row.name }}
+            </td>
+            <td>{{ row.roles }}</td>
+            @for (bucket of buckets; track bucket.key) {
+              <td>
+                @if (bucketCount(row, bucket.key)) {
+                  <app-task-count-link
+                    [taskIds]="bucketTaskIds(row, bucket.key)"
+                    [label]="bucketCount(row, bucket.key)"
+                    [modalTitle]="executorModalTitle(row, bucket)"
+                  />
+                } @else {
+                  0
+                }
+              </td>
+            }
+          </tr>
+          @for (project of row.projects || []; track project.project) {
+            <tr class="nested" [class]="'sub-' + sid" [hidden]="!isExpanded(sid)">
+              <td class="nested-project">{{ project.project }}</td>
+              <td></td>
+              @for (bucket of buckets; track bucket.key) {
+                <td>
+                  @if (bucketCount(project, bucket.key)) {
+                    <app-task-count-link
+                      [taskIds]="bucketTaskIds(project, bucket.key)"
+                      [label]="bucketCount(project, bucket.key)"
+                      [modalTitle]="projectModalTitle(row, project, bucket)"
+                    />
+                  } @else {
+                    0
+                  }
+                </td>
+              }
+            </tr>
+          }
+        }
+        <tr class="totals-row">
+          <td>Итого</td>
+          <td></td>
+          @for (bucket of buckets; track bucket.key) {
+            <td>
+              @if (totals.totals[bucket.key].count) {
+                <app-task-count-link
+                  [taskIds]="totals.totals[bucket.key].task_ids"
+                  [label]="totals.totals[bucket.key].count"
+                  [modalTitle]="totalModalTitle(bucket)"
+                />
+              } @else {
+                0
+              }
+            </td>
+          }
+        </tr>
+      </tbody>
+    </table>
+  </div>
+}

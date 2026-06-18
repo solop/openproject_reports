@@ -1,0 +1,18 @@
+<app-section-wrapper [title]="title" [desc]="desc" helpSectionId="report-week">
+  <div sectionActions class="section-actions">
+    <button type="button" class="print-btn" [disabled]="!canExport()" (click)="exportHtml()">Экспорт HTML</button>
+    <button type="button" class="print-btn" (click)="print()">Печать / PDF</button>
+  </div>
+
+  <p class="filter-exempt">
+    Фильтр периода в шапке не применяется — учитываются все {{ totalTasksAll() }} задач выгрузки.
+  </p>
+
+  @if (weekReport(); as report) {
+    <app-manager-report-body [report]="report" [showMetricDelta]="true" />
+  } @else {
+    <p style="color: var(--muted)">
+      Данные отчёта не загружены. Проверьте PostgreSQL и запустите start_report.bat.
+    </p>
+  }
+</app-section-wrapper>

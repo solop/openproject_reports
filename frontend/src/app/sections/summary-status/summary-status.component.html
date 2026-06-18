@@ -1,0 +1,29 @@
+<app-section-wrapper [title]="title" [desc]="desc()" [helpSectionId]="helpSectionId">
+  <div sectionActions class="section-actions">
+    <button type="button" class="print-btn" [disabled]="!canExport()" (click)="exportHtml()">Экспорт HTML</button>
+  </div>
+
+  <div class="debt-tabs-wrap summary-type-tabs-wrap">
+    <app-tab-bar [tabs]="typeTabs" [activeTab]="activeTab()" (tabChange)="onTabChange($event)" />
+    <div class="debt-tab-panels">
+      @for (tab of typeTabs; track tab.id) {
+        <div class="debt-tab-panel" [class.active]="activeTab() === tab.id">
+          <p class="desc">
+            Уникальные задачи, вошедшие в статус за период фильтра. «Новая» — по дате создания; остальные — по
+            переходу в статус из истории.
+          </p>
+          @if (activeTab() === tab.id) {
+            @if (rows().length) {
+              <app-status-stats-table [rows]="rows()" [rowHeader]="rowHeader" />
+              <p class="desc" style="color: var(--muted); margin-top: 12px">
+                Σ по строке — сумма по колонкам (одна задача может учитываться в нескольких статусах).
+              </p>
+            } @else {
+              <p style="color: var(--muted)">Нет задач выбранного типа в этом срезе.</p>
+            }
+          }
+        </div>
+      }
+    </div>
+  </div>
+</app-section-wrapper>

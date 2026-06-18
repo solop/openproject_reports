@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="load_open_project_py">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/load_open_project_py.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

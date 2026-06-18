@@ -1,0 +1,24 @@
+<table>
+  <thead>
+    <tr>
+      <th>{{ nameCol }}</th>
+      <th>Кол-во</th>
+      <th>Задачи</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (row of rows; track $index) {
+      <tr>
+        <td>{{ rowName(row) }}</td>
+        <td>{{ rowCount(row) }}</td>
+        <td>
+          @if (row.task_ids.length) {
+            <app-task-count-link [taskIds]="row.task_ids" />
+          } @else {
+            {{ rowCount(row) ? rowCount(row) : '0' }}
+          }
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

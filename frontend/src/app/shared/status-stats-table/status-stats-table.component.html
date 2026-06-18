@@ -1,0 +1,143 @@
+@if (!rows.length) {
+  <p style="color: var(--muted)">За выбранный период нет задач в указанных статусах.</p>
+} @else {
+  <div class="mgmt-stats-wrap">
+    <table class="mgmt-stats-table">
+      <thead>
+        <tr>
+          <th>{{ rowHeader }}</th>
+          @for (col of columns; track col.id) {
+            <th [title]="columnHint(col)">{{ columnLabel(col) }}</th>
+          }
+          @if (stale2wByProject) {
+            <th title="Без смены статуса > 2 нед. (снимок на дату отчёта)">>2 нед.</th>
+          }
+          @if (stale1mByProject) {
+            <th title="Без смены статуса > 1 мес. (снимок на дату отчёта)">>1 мес.</th>
+          }
+          @if (showTotal) {
+            <th>Σ</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows; track row.name) {
+          <tr>
+            <td>{{ row.name }}</td>
+            @for (col of columns; track col.id) {
+              <td>
+                @if (rowCount(row, col.id)) {
+                  <app-task-count-link
+                    [taskIds]="rowTaskIds(row, col.id)"
+                    [label]="rowCount(row, col.id)"
+                    [modalTitle]="rowModalTitle(row, col.label)"
+                  />
+                } @else {
+                  0
+                }
+              </td>
+            }
+            @if (stale2wByProject) {
+              <td>
+                @if (stale2w(row).count) {
+                  <app-task-count-link
+                    [taskIds]="stale2w(row).task_ids"
+                    [label]="stale2w(row).count"
+                    [modalTitle]="rowModalTitle(row, 'без движения >2 нед.')"
+                  />
+                } @else {
+                  0
+                }
+              </td>
+            }
+            @if (stale1mByProject) {
+              <td>
+                @if (stale1m(row).count) {
+                  <app-task-count-link
+                    [taskIds]="stale1m(row).task_ids"
+                    [label]="stale1m(row).count"
+                    [modalTitle]="rowModalTitle(row, 'без движения >1 мес.')"
+                  />
+                } @else {
+                  0
+                }
+              </td>
+            }
+            @if (showTotal) {
+              <td>
+                <strong>
+                  @if (row.total) {
+                    <app-task-count-link
+                      [taskIds]="rowUniqueIds(row)"
+                      [label]="row.total"
+                      [modalTitle]="rowModalTitle(row, 'все статусы')"
+                    />
+                  } @else {
+                    0
+                  }
+                </strong>
+              </td>
+            }
+          </tr>
+        }
+        <tr class="totals-row">
+          <td>Итого</td>
+          @for (col of columns; track col.id) {
+            <td>
+              @if (totals.columnTotals[col.id]) {
+                <app-task-count-link
+                  [taskIds]="totals.columnIds[col.id]"
+                  [label]="totals.columnTotals[col.id]"
+                  [modalTitle]="totalModalTitle(col.label)"
+                />
+              } @else {
+                0
+              }
+            </td>
+          }
+          @if (stale2wByProject) {
+            <td>
+              @if (totals.stale2wTotal) {
+                <app-task-count-link
+                  [taskIds]="totals.stale2wTotalIds"
+                  [label]="totals.stale2wTotal"
+                  modalTitle="Итого · без движения >2 нед."
+                />
+              } @else {
+                0
+              }
+            </td>
+          }
+          @if (stale1mByProject) {
+            <td>
+              @if (totals.stale1mTotal) {
+                <app-task-count-link
+                  [taskIds]="totals.stale1mTotalIds"
+                  [label]="totals.stale1mTotal"
+                  modalTitle="Итого · без движения >1 мес."
+                />
+              } @else {
+                0
+              }
+            </td>
+          }
+          @if (showTotal) {
+            <td>
+              <strong>
+                @if (totals.grandTotal) {
+                  <app-task-count-link
+                    [taskIds]="totals.grandIds"
+                    [label]="totals.grandTotal"
+                    modalTitle="Итого · все"
+                  />
+                } @else {
+                  0
+                }
+              </strong>
+            </td>
+          }
+        </tr>
+      </tbody>
+    </table>
+  </div>
+}

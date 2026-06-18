@@ -1,0 +1,35 @@
+<app-report-header [hideStats]="hideStats()" />
+
+
+
+<div class="layout">
+
+  <app-report-sidebar />
+
+  <main class="content">
+
+    @if (sectionLoading(); as sectionId) {
+
+      <div class="section-loading">
+
+        <p>{{ sectionLoadingMessage() || 'Загрузка раздела…' }}</p>
+
+      </div>
+
+    } @else {
+
+      <router-outlet />
+
+    }
+
+  </main>
+
+</div>
+
+
+
+<app-report-modal />
+
+<app-help-modal />
+
+
